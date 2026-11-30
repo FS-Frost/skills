@@ -12,9 +12,12 @@
 //   - Relative files referenced from SKILL.md exist.
 // Global check:
 //   - AGENTS.md matches what the frontmatters generate.
+// Local install check (warning only, never fails):
+//   - Deprecated skill names installed in known agent skill dirs → suggests migrating.
 "use strict";
 
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
 const REPO = path.resolve(__dirname, "..");
@@ -32,6 +35,19 @@ const WHEN_MARKERS = [
   "when",
   "use it",
   "triggers",
+];
+
+// Skills renamed or merged away: old name → replacement.
+// Keep in sync with DEPRECATED_SKILLS in scripts/uninstall.js.
+const DEPRECATED_SKILLS = {
+  pedanteria: "pedant",
+  pedantry: "pedant",
+};
+const DEFAULT_INSTALL_DIR = path.join(os.homedir(), ".claude", "skills");
+const INSTALL_DIRS = [
+  DEFAULT_INSTALL_DIR,
+  path.join(os.homedir(), ".codex", "skills"),
+  path.join(os.homedir(), ".agents", "skills"),
 ];
 
 function parseFrontmatter(rawText) {
@@ -126,6 +142,32 @@ function validateSkill(skillDir, errors) {
   return fm;
 }
 
+// Warnings for deprecated skills installed locally, with the commands to migrate.
+function deprecatedInstallWarnings() {
+  const warnings = [];
+  for (const installDir of INSTALL_DIRS) {
+    for (const [oldName, newName] of Object.entries(DEPRECATED_SKILLS)) {
+      const installed = path.join(installDir, oldName);
+      let entry;
+      try {
+        // lstat catches dangling symlinks, which existsSync misses.
+        entry = fs.lstatSync(installed);
+      } catch {
+        continue;
+      }
+      const quoted = /\s/.test(installDir) ? JSON.stringify(installDir) : installDir;
+      const target = installDir === DEFAULT_INSTALL_DIR ? "" : ` --target ${quoted}`;
+      const copy = entry.isSymbolicLink() ? "" : " --copy";
+      warnings.push(
+        `${installed}: \`${oldName}\` is deprecated, use \`${newName}\`. Migrate with:\n` +
+          `    node scripts/uninstall.js ${oldName}${target}` +
+          ` && node scripts/install.js ${newName}${target}${copy}`
+      );
+    }
+  }
+  return warnings;
+}
+
 function renderAgentsMd(skills) {
   const lines = [
     "# Skills index",
@@ -183,6 +225,10 @@ function main() {
     errors.push(
       "AGENTS.md is stale — run `node scripts/validate.js --fix-agents`"
     );
+  }
+
+  for (const warning of deprecatedInstallWarnings()) {
+    console.error(`⚠ ${warning}`);
   }
 
   if (errors.length > 0) {

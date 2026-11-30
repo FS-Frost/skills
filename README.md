@@ -14,9 +14,7 @@ See the skills index in [AGENTS.md](AGENTS.md).
 skills/
 ├── AGENTS.md                  # generated index (do not edit by hand)
 ├── skills/
-│   ├── pedanteria/
-│   │   └── SKILL.md
-│   ├── pedantry/
+│   ├── pedant/
 │   │   └── SKILL.md
 │   └── wsl/
 │       └── SKILL.md
@@ -41,10 +39,10 @@ All scripts are Node.js for cross-platform support (Linux, macOS, Windows):
 ```bash
 node scripts/install.js                      # interactive picker (requires a TTY)
 node scripts/install.js --all                # all skills → ~/.claude/skills
-node scripts/install.js pedantry             # only pedantry
-node scripts/install.js pedantry pedanteria  # several
+node scripts/install.js pedant               # only pedant
+node scripts/install.js pedant wsl           # several
 node scripts/install.js --list               # list available skills and exit
-node scripts/install.js pedantry --target ~/.codex/skills   # arbitrary target
+node scripts/install.js pedant --target ~/.codex/skills     # arbitrary target
 node scripts/install.js --all --copy         # copy, for environments without symlinks
 ```
 
@@ -66,12 +64,22 @@ To uninstall, `scripts/uninstall.js` mirrors the same interface:
 ```bash
 node scripts/uninstall.js                    # interactive picker over installed skills
 node scripts/uninstall.js --all              # remove every repo skill from the target
-node scripts/uninstall.js pedantry           # only pedantry
+node scripts/uninstall.js pedant             # only pedant
 node scripts/uninstall.js --list             # show repo skills installed in the target
-node scripts/uninstall.js pedantry --target ~/.codex/skills
+node scripts/uninstall.js pedant --target ~/.codex/skills
 ```
 
-Symlinks are removed; real directories (`--copy` installs) are moved to `<name>.bak.<timestamp>` instead of deleted. It only touches skills that belong to this repo.
+Symlinks are removed; real directories (`--copy` installs) are moved to `<name>.bak.<timestamp>` instead of deleted. It only touches skills that belong to this repo, plus deprecated names of skills that were renamed or merged.
+
+### Migrating deprecated skills
+
+`pedanteria` and `pedantry` were merged into `pedant` (English instructions, answers in the user's language). `node scripts/validate.js` warns when it finds a deprecated name installed in `~/.claude/skills`, `~/.codex/skills` or `~/.agents/skills`, and prints the command to migrate, e.g.:
+
+```bash
+node scripts/uninstall.js pedanteria && node scripts/install.js pedant
+```
+
+The warning never fails validation. Plugin installs (option B) migrate on `claude plugin update`.
 
 ### Option B — Claude Code plugin (other machines / other people)
 
@@ -80,7 +88,7 @@ claude plugin marketplace add FS-Frost/skills
 claude plugin install skills@skills
 ```
 
-Skills installed via plugin are namespaced: `/skills:pedanteria` instead of `/pedanteria`.
+Skills installed via plugin are namespaced: `/skills:pedant` instead of `/pedant`.
 
 > **Do not mix A and B on the same machine**: every skill would end up duplicated (with and without namespace). Rule of thumb: symlinks on the machine where this repo lives; plugin everywhere else.
 

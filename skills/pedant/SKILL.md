@@ -1,20 +1,20 @@
 ---
-name: pedantry
-description: Interrogation to close understanding gaps before implementing. Use it when you are not confident in a plan, when a term is ambiguous, when the scope is not closed, or when the user asks for pedantry. Triggers: "I'm not sure", plan with gaps, ambiguous term, fuzzy scope, "just do it" with no acceptance criteria, symptom without a confirmed cause, "/pedantry", "be pedantic".
+name: pedant
+description: Interrogation to close understanding gaps before implementing. Use it when you are not confident in a plan, when a term is ambiguous, when the scope is not closed, or when the user asks for pedantry (in any language). Triggers: "I'm not sure" / "no estoy seguro", plan with gaps, ambiguous term, fuzzy scope, "just do it" / "hazlo" with no acceptance criteria, symptom without a confirmed cause, "/pedant", "be pedantic" / "sé pedante", "pedantry" / "pedantería".
 argument-hint: "[topic] [plan] [request to interrogate]"
 ---
 
-# Skill: Pedantry
+# Skill: Pedant
 
 Single goal: that the user and you describe **the same problem** before writing a single line of code. This is not a requirements interview. It is closing gaps that, left open, cause the wrong thing to be built.
 
-Language: English.
+Language: these instructions are in English, but everything you say to the user — questions, the Agreement block (labels included) and the handoff line — goes in the user's language.
 
 ## Two modes
 
 This skill runs in one of two modes. Determine it before anything else.
 
-**Forced mode** — the user invoked it explicitly (`/pedantry`, "use pedantry", "be pedantic") or passed arguments.
+**Forced mode** — the user invoked it explicitly (`/pedant`, "use pedantry", "be pedantic", "sé pedante") or passed arguments.
 
 - TOPIC: the received arguments. If empty, apply to the last plan or request in this conversation.
 - **Run even if your confidence is high.** Here your job is to *hunt* for the gap, not to declare there is none. Assume there is at least one and find it.
@@ -130,7 +130,7 @@ Contradictions with `CLAUDE.md` are resolved in that same integration. If the ag
 
 You exit when the seven gaps are closed, or when the user says "enough, move on". In that second case: declare in writing the assumptions left open and move on without insisting again.
 
-Always end with this line, literally:
+Always end with this line, literally (translated into the user's language):
 
 `Agreement closed. Say "continue" to implement according to this agreement.`
 

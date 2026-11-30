@@ -2,7 +2,6 @@
 // Installs the repo's skills and configs into an agent environment.
 //
 // Usage:
-//   scripts/install.sh [item ...] [--all] [--target DIR] [--copy] [--list]
 //   node scripts/install.js [item ...] [--all] [--target DIR] [--copy] [--list]
 //
 //   item ...      Names of skills or configs to install
@@ -222,7 +221,7 @@ function usage() {
   const lines = fs
     .readFileSync(__filename, "utf8")
     .split("\n")
-    .slice(1, 17)
+    .slice(1, 16)
     .map((l) => l.replace(/^\/\/\s?/, ""));
   console.log(lines.join("\n"));
 }

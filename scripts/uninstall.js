@@ -2,7 +2,6 @@
 // Uninstalls the repo's skills and configs from an agent environment.
 //
 // Usage:
-//   scripts/uninstall.sh [item ...] [--all] [--target DIR] [--list]
 //   node scripts/uninstall.js [item ...] [--all] [--target DIR] [--list] [--clean-backups]
 //
 //   item ...          Names of skills or configs to uninstall
@@ -17,6 +16,9 @@
 // With no item names and no --all, an interactive picker is shown (requires a TTY).
 // Symlinks are removed; real files/directories (--copy installs) are moved to
 // <name>.bak.<timestamp> instead of deleted, so nothing is lost.
+//
+// Deprecated skill names (renamed or merged skills) are also accepted, so old
+// installs can be removed after the folder is gone from the repo.
 "use strict";
 
 const fs = require("fs");
@@ -30,6 +32,13 @@ const CLAUDE_DIR = process.env.CLAUDE_DIR || path.join(os.homedir(), ".claude");
 const DEFAULT_TARGET = path.join(os.homedir(), ".claude", "skills");
 
 const CONFIGS = ["claude-md"];
+
+// Skills renamed or merged away. Keep in sync with DEPRECATED_SKILLS in scripts/validate.js.
+const DEPRECATED_SKILLS = ["pedanteria", "pedantry"];
+
+function isDeprecated(name) {
+  return DEPRECATED_SKILLS.includes(name);
+}
 
 function configDest(name) {
   if (name === "claude-md") return path.join(CLAUDE_DIR, "CLAUDE.md");
@@ -75,7 +84,7 @@ function resolveLink(p) {
 }
 
 function installedSkills(target) {
-  return repoSkillNames().filter((name) => {
+  return [...repoSkillNames(), ...DEPRECATED_SKILLS].filter((name) => {
     const dest = path.join(target, name);
     return isSymlink(dest) || (pathExists(dest) && fs.statSync(dest).isDirectory());
   });
@@ -217,7 +226,7 @@ async function interactivePick(pickable, target) {
   }
 
   const skills = installedSkills(target);
-  const validNames = new Set([...repoSkillNames(), ...CONFIGS]);
+  const validNames = new Set([...repoSkillNames(), ...DEPRECATED_SKILLS, ...CONFIGS]);
   const backups = [...findBackups(target), ...findBackups(CLAUDE_DIR)];
 
   showMenu(pickable);
@@ -281,7 +290,7 @@ function usage() {
   const lines = fs
     .readFileSync(__filename, "utf8")
     .split("\n")
-    .slice(1, 20)
+    .slice(1, 21)
     .map((l) => l.replace(/^\/\/\s?/, ""));
   console.log(lines.join("\n"));
 }
@@ -353,7 +362,7 @@ async function main() {
 
   // Validate all names before removing anything.
   for (const name of requested) {
-    if (!isConfig(name) && !fs.existsSync(path.join(SKILLS_DIR, name))) {
+    if (!isConfig(name) && !isDeprecated(name) && !fs.existsSync(path.join(SKILLS_DIR, name))) {
       console.error(
         `ERROR: unknown item: ${name} (not a skill or config of this repo)`
       );

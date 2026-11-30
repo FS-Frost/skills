@@ -11,6 +11,7 @@ Personal repo (FS-Frost): external rules do not apply here.
 - Any change visible to plugin consumers ⇒ bump `version` in both `.claude-plugin/` manifests.
 - `~/.claude/skills/pedant` is a symlink to this repo's `skills/pedant` — the repo is the single source of truth.
 - Skills are written once, in English, and answer in the user's language — no per-language copies.
+- The repo is public: skills and `configs/` stay generic — no employer-specific content (internal hosts, IPs, server/MCP names, environment rules).
 - Renaming or merging away a skill ⇒ add the old name to `DEPRECATED_SKILLS` in both `scripts/validate.js` and `scripts/uninstall.js`.
 - `configs/` holds files with fixed install destinations (e.g. `claude-md` → `~/.claude/CLAUDE.md`, also symlinked from this repo). Configs are never included in `--all`; they install only by explicit selection.
 - One skill per PR.

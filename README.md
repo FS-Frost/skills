@@ -16,6 +16,8 @@ skills/
 ├── skills/
 │   ├── pedant/
 │   │   └── SKILL.md
+│   ├── prod-master/           # user-invoked only (disable-model-invocation)
+│   │   └── SKILL.md
 │   └── wsl/
 │       └── SKILL.md
 ├── configs/

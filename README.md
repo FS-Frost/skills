@@ -18,6 +18,10 @@ skills/
 │   │   └── SKILL.md
 │   ├── prod-master/           # user-invoked only (disable-model-invocation)
 │   │   └── SKILL.md
+│   ├── windows/
+│   │   ├── SKILL.md
+│   │   └── reference/
+│   │       └── coreutils.md
 │   └── wsl/
 │       └── SKILL.md
 ├── configs/

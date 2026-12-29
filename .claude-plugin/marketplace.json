@@ -5,8 +5,8 @@
     {
       "name": "skills",
       "source": "./",
-      "description": "Personal collection of agent skills: pedant (pre-implementation interrogation), prod-master (session-wide production change permission), windows (reliable command line on Windows, Coreutils setup), wsl (WSL2 disk compaction and sparse setup)",
-      "version": "0.6.0"
+      "description": "Personal collection of agent skills: irc (IRC client and XDCC downloads from the command line), pedant (pre-implementation interrogation), prod-master (session-wide production change permission), windows (reliable command line on Windows, Coreutils setup), wsl (WSL2 disk compaction and sparse setup)",
+      "version": "0.7.0"
     }
   ]
 }

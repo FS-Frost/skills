@@ -14,6 +14,8 @@ See the skills index in [AGENTS.md](AGENTS.md).
 skills/
 ├── AGENTS.md                  # generated index (do not edit by hand)
 ├── skills/
+│   ├── irc/
+│   │   └── SKILL.md
 │   ├── pedant/
 │   │   └── SKILL.md
 │   ├── prod-master/           # user-invoked only (disable-model-invocation)
